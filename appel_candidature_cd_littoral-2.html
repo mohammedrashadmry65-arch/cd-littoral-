@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Appel à Candidature — Commissions CD Littoral ONMB</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; background: #f0f4f8; color: #2d2d2d; font-size: 15px; }
+
+  .header {
+    background: #1B3A6B;
+    color: white;
+    padding: 28px 24px 20px;
+    text-align: center;
+  }
+  .header .onmb { font-size: 12px; letter-spacing: 2px; opacity: 0.8; margin-bottom: 6px; }
+  .header h1 { font-size: 20px; font-weight: bold; line-height: 1.3; margin-bottom: 4px; }
+  .header .sub { font-size: 13px; opacity: 0.85; font-style: italic; }
+
+  .progress-bar { background: #dde5f0; height: 5px; }
+  .progress-fill { background: #1A6B6B; height: 5px; transition: width 0.4s ease; }
+
+  .container { max-width: 680px; margin: 0 auto; padding: 24px 16px 60px; }
+
+  .card {
+    background: white;
+    border-radius: 10px;
+    padding: 28px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  }
+
+  .step-label { font-size: 11px; color: #1A6B6B; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
+  .question { font-size: 16px; font-weight: bold; color: #1B3A6B; margin-bottom: 6px; line-height: 1.4; }
+  .hint { font-size: 13px; color: #777; margin-bottom: 18px; line-height: 1.5; }
+
+  /* Commission selector */
+  .commission-grid { display: flex; flex-direction: column; gap: 10px; }
+  .commission-card {
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .commission-card:hover { border-color: #1B3A6B; background: #f5f8ff; }
+  .commission-card.selected { border-color: #1B3A6B; background: #EBF1F9; }
+  .commission-card .icon { font-size: 22px; min-width: 28px; margin-top: 1px; }
+  .commission-card .title { font-weight: bold; font-size: 14px; color: #1B3A6B; margin-bottom: 3px; }
+  .commission-card .desc { font-size: 12px; color: #666; line-height: 1.4; }
+  .commission-card .refs { font-size: 11px; color: #1A6B6B; margin-top: 5px; font-style: italic; }
+
+  /* Checkboxes */
+  .check-list { display: flex; flex-direction: column; gap: 10px; }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .check-item:hover { background: #f9f9f9; border-color: #aaa; }
+  .check-item.checked { background: #EBF1F9; border-color: #1B3A6B; }
+  .check-item input[type="checkbox"] { display: none; }
+  .check-box {
+    width: 20px; height: 20px; min-width: 20px;
+    border: 2px solid #ccc; border-radius: 5px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; color: white; background: white;
+    transition: all 0.2s; margin-top: 1px;
+  }
+  .check-item.checked .check-box { background: #1B3A6B; border-color: #1B3A6B; }
+  .check-item .label { font-size: 14px; line-height: 1.4; color: #2d2d2d; }
+
+  /* Input fields */
+  .field { margin-bottom: 18px; }
+  .field label { display: block; font-size: 13px; font-weight: bold; color: #444; margin-bottom: 6px; }
+  .field input, .field textarea, .field select {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+    color: #2d2d2d;
+    transition: border-color 0.2s;
+    outline: none;
+    background: #fafafa;
+  }
+  .field input:focus, .field textarea:focus, .field select:focus {
+    border-color: #1B3A6B; background: white;
+  }
+  .field textarea { min-height: 100px; resize: vertical; }
+  .field .req { color: #c0392b; }
+
+  /* Radio */
+  .radio-list { display: flex; flex-direction: column; gap: 8px; }
+  .radio-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px; border: 1.5px solid #e0e0e0;
+    border-radius: 8px; cursor: pointer; transition: all 0.2s;
+  }
+  .radio-item:hover { background: #f9f9f9; }
+  .radio-item.selected { background: #EBF1F9; border-color: #1B3A6B; }
+  .radio-dot {
+    width: 18px; height: 18px; min-width: 18px;
+    border: 2px solid #ccc; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .radio-item.selected .radio-dot { border-color: #1B3A6B; }
+  .radio-item.selected .radio-dot::after {
+    content: ''; width: 8px; height: 8px;
+    background: #1B3A6B; border-radius: 50%;
+  }
+  .radio-item .label { font-size: 14px; }
+
+  /* Buttons */
+  .btn-row { display: flex; gap: 12px; margin-top: 24px; }
+  .btn-back {
+    padding: 12px 22px; border: 1.5px solid #ccc; border-radius: 8px;
+    background: white; color: #666; font-size: 14px; cursor: pointer;
+    font-family: Arial, sans-serif; transition: all 0.2s;
+  }
+  .btn-back:hover { background: #f5f5f5; }
+  .btn-next {
+    flex: 1; padding: 14px 22px; border: none; border-radius: 8px;
+    background: #1B3A6B; color: white; font-size: 15px; font-weight: bold;
+    cursor: pointer; font-family: Arial, sans-serif; transition: all 0.2s;
+  }
+  .btn-next:hover { background: #142d55; }
+  .btn-next:disabled { background: #aaa; cursor: not-allowed; }
+
+  /* Confirmation */
+  .confirm-box {
+    background: #E6F4EA; border: 2px solid #1A5C2E;
+    border-radius: 10px; padding: 24px; text-align: center;
+    margin-bottom: 20px;
+  }
+  .confirm-box .icon { font-size: 40px; margin-bottom: 12px; }
+  .confirm-box h2 { color: #1A5C2E; font-size: 18px; margin-bottom: 8px; }
+  .confirm-box p { color: #444; font-size: 14px; line-height: 1.6; }
+
+  .summary { background: #f5f8ff; border-radius: 8px; padding: 16px; margin-top: 16px; }
+  .summary-row { display: flex; gap: 10px; margin-bottom: 8px; font-size: 13px; }
+  .summary-row .key { color: #1B3A6B; font-weight: bold; min-width: 120px; }
+  .summary-row .val { color: #444; }
+
+  .hidden { display: none; }
+  .page { display: none; }
+  .page.active { display: block; }
+
+  .required-note { font-size: 12px; color: #999; margin-bottom: 20px; }
+
+  .commission-badge {
+    display: inline-block; background: #1B3A6B; color: white;
+    font-size: 11px; padding: 3px 10px; border-radius: 20px;
+    margin-bottom: 12px; font-weight: bold; letter-spacing: 0.5px;
+  }
+
+  .alert { background: #fff3e0; border-left: 4px solid #C75000; padding: 12px 14px; border-radius: 6px; font-size: 13px; color: #7a3a00; margin-bottom: 16px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="onmb">ORDRE NATIONAL DES MÉDECINS DU BÉNIN</div>
+  <h1>Appel à Candidature<br>Commissions Techniques — CD Littoral</h1>
+  <div class="sub">Mandature 2026–2030 · Liste Cohésion Médicale</div>
+</div>
+<div class="progress-bar"><div class="progress-fill" id="progress" style="width:0%"></div></div>
+
+<div class="container">
+
+  <!-- PAGE 1 : Choix de la commission -->
+  <div class="page active" id="page1">
+    <div class="card">
+      <div class="step-label">Étape 1 sur 4</div>
+      <div class="question">Quelle commission souhaitez-vous rejoindre ?</div>
+      <div class="hint">Sélectionnez une commission. Les questions suivantes seront adaptées à votre choix.</div>
+      <div class="commission-grid" id="commissionGrid">
+
+        <div class="commission-card" onclick="selectCommission('cohesion', this)">
+          <div class="icon">🎭</div>
+          <div>
+            <div class="title">Commission Cohésion et Événementiel</div>
+            <div class="desc">Journée du Médecin du Littoral · Trophées de l'Excellence Médicale (TEM-Littoral) · Mobilisation des médecins</div>
+            <div class="refs">Référents : Dr BEHETON K. Romaric & Dr PEDRO Carine Harmonia</div>
+          </div>
+        </div>
+
+        <div class="commission-card" onclick="selectCommission('finances', this)">
+          <div class="icon">💼</div>
+          <div>
+            <div class="title">Commission Finances et Partenariats</div>
+            <div class="desc">Cotisations · Sponsors · Compte bancaire · Suivi budgétaire</div>
+            <div class="refs">Référents : Dr GOSSA Sévérin & Dr SEÏBOU S. Chérif</div>
+          </div>
+        </div>
+
+        <div class="commission-card" onclick="selectCommission('jeunes', this)">
+          <div class="icon">🩺</div>
+          <div>
+            <div class="title">Commission Jeunes Médecins</div>
+            <div class="desc">Accueil des nouveaux diplômés · Écoute et relais · Vivier de relève institutionnelle</div>
+            <div class="refs">Référentes : Dr PEDRO Carine Harmonia & Dr SEÏBOU S. Chérif</div>
+          </div>
+        </div>
+
+        <div class="commission-card" onclick="selectCommission('juridique', this)">
+          <div class="icon">⚖️</div>
+          <div>
+            <div class="title">Commission Juridique et Déontologie</div>
+            <div class="desc">Convention avocat · Médiations médecin–patient · Traitement des plaintes · Veille déontologique</div>
+            <div class="refs">Référents : Dr DJOTTO Jonas (Président) & Dr HOLONOU A.T. Milène (VP)</div>
+          </div>
+        </div>
+
+        <div class="commission-card" onclick="selectCommission('formation', this)">
+          <div class="icon">📚</div>
+          <div>
+            <div class="title">Commission Formation et DPC</div>
+            <div class="desc">Formation continue certifiée · Partenariats académiques · Développement Professionnel Continu</div>
+            <div class="refs">Référentes : Dr HOLONOU A.T. Milène (VP) & Dr BOUCARI Y.M. Rachad (Rapporteur)</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-next" onclick="goPage(2)" id="btn1" disabled>Continuer →</button>
+    </div>
+  </div>
+
+  <!-- PAGE 2 : Informations personnelles -->
+  <div class="page" id="page2">
+    <div class="card">
+      <div class="step-label">Étape 2 sur 4</div>
+      <div class="question">Vos informations personnelles</div>
+      <div class="hint">Ces informations permettront au Conseil de vous contacter.</div>
+      <p class="required-note">Les champs marqués <span style="color:#c0392b">*</span> sont obligatoires.</p>
+
+      <div class="field">
+        <label>Nom et Prénom <span class="req">*</span></label>
+        <input type="text" id="nom" placeholder="Ex : KOUASSI Aimé">
+      </div>
+      <div class="field">
+        <label>Numéro d'inscription à l'Ordre <span class="req">*</span></label>
+        <input type="text" id="numOrdre" placeholder="Ex : LIT-2019-0042">
+      </div>
+      <div class="field">
+        <label>Téléphone (WhatsApp de préférence) <span class="req">*</span></label>
+        <input type="tel" id="telephone" placeholder="Ex : +229 97 00 00 00">
+      </div>
+      <div class="field">
+        <label>Adresse email</label>
+        <input type="email" id="email" placeholder="Ex : aimé.kouassi@email.com">
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-back" onclick="goPage(1)">← Retour</button>
+      <button class="btn-next" onclick="goPage(3)">Continuer →</button>
+    </div>
+  </div>
+
+  <!-- PAGE 3 : Questions spécifiques à la commission -->
+  <div class="page" id="page3">
+    <div class="card">
+      <div class="step-label">Étape 3 sur 4</div>
+      <div class="question">Votre profil pour cette commission</div>
+      <div id="commissionBadge" class="commission-badge"></div>
+      <div id="commissionSpecific"></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-back" onclick="goPage(2)">← Retour</button>
+      <button class="btn-next" onclick="goPage(4)">Continuer →</button>
+    </div>
+  </div>
+
+  <!-- PAGE 4 : Motivation et validation -->
+  <div class="page" id="page4">
+    <div class="card">
+      <div class="step-label">Étape 4 sur 4</div>
+      <div class="question">Votre motivation</div>
+      <div class="hint">En quelques lignes, expliquez pourquoi vous souhaitez rejoindre cette commission et ce que vous pouvez y apporter.</div>
+
+      <div class="field">
+        <label>Message de motivation <span class="req">*</span></label>
+        <textarea id="motivation" placeholder="Décrivez en 5 à 10 lignes votre motivation et ce que vous apportez à cette commission..."></textarea>
+      </div>
+
+      <div class="field">
+        <label>Disponibilité pour les réunions de commission</label>
+        <div class="radio-list" id="dispoList">
+          <div class="radio-item" onclick="selectRadio(this, 'dispo', 'soir_semaine')">
+            <div class="radio-dot"></div><div class="label">Soirs de semaine</div>
+          </div>
+          <div class="radio-item" onclick="selectRadio(this, 'dispo', 'samedi')">
+            <div class="radio-dot"></div><div class="label">Samedis</div>
+          </div>
+          <div class="radio-item" onclick="selectRadio(this, 'dispo', 'flexible')">
+            <div class="radio-dot"></div><div class="label">Flexible selon convocation</div>
+          </div>
+          <div class="radio-item" onclick="selectRadio(this, 'dispo', 'ligne')">
+            <div class="radio-dot"></div><div class="label">Préférence pour les réunions en ligne</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="alert">
+        ⚠️ En soumettant ce formulaire, vous confirmez être médecin inscrit à l'Ordre National des Médecins du Bénin et exercer dans le département du Littoral.
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-back" onclick="goPage(3)">← Retour</button>
+      <button class="btn-next" onclick="submitForm()">Soumettre ma candidature ✓</button>
+    </div>
+  </div>
+
+  <!-- PAGE 5 : Confirmation -->
+  <div class="page" id="page5">
+    <div class="confirm-box">
+      <div class="icon">✅</div>
+      <h2>Candidature enregistrée !</h2>
+      <p>Merci pour votre engagement. Le Conseil Départemental du Littoral accusera réception de votre candidature et vous contactera dans les <strong>10 jours ouvrables</strong>.</p>
+    </div>
+    <div class="card">
+      <div class="step-label">Récapitulatif</div>
+      <div id="summaryContent"></div>
+    </div>
+    <div style="text-align:center; margin-top:20px; font-size:13px; color:#888; font-style:italic;">
+      Pour tout renseignement : CD du Littoral — ONMB<br>
+      Pour un Médecin Moderne, Accompagné, Protégé et Épanoui
+    </div>
+  </div>
+
+</div>
+
+<script>
+let currentCommission = '';
+let radioValues = {};
+
+const commissions = {
+  cohesion: {
+    label: 'Cohésion et Événementiel',
+    questions: [
+      {
+        type: 'checkboxes',
+        question: 'Quelles compétences ou expériences apportez-vous ? (cochez tout ce qui s\'applique)',
+        options: [
+          'Organisation d\'événements médicaux ou associatifs',
+          'Réseau relationnel étendu parmi les médecins du Littoral',
+          'Expérience en communication ou relations publiques',
+          'Connaissance du tissu économique local (entreprises, sponsors potentiels)',
+          'Capacité à mobiliser et fédérer des collègues',
+          'Expérience dans des associations ou ordres professionnels',
+        ]
+      },
+      {
+        type: 'checkboxes',
+        question: 'Pour les TEM-Littoral, dans quel rôle pensez-vous être le plus utile ?',
+        options: [
+          'Recherche de sponsors et de partenaires financiers',
+          'Coordination logistique de la soirée',
+          'Communication et promotion de l\'événement',
+          'Identification et contact des lauréats potentiels',
+          'Coordination avec les médias (ORTB, Canal 3, Éden TV)',
+          'Enquête terrain dans les établissements de santé',
+        ]
+      }
+    ]
+  },
+  finances: {
+    label: 'Finances et Partenariats',
+    questions: [
+      {
+        type: 'checkboxes',
+        question: 'Quelles compétences ou expériences apportez-vous ?',
+        options: [
+          'Gestion financière ou comptabilité',
+          'Gestion d\'une clinique, cabinet ou structure privée',
+          'Relations avec des banques ou institutions financières',
+          'Expérience dans la recherche de financements ou de sponsors',
+          'Connaissance des outils de gestion budgétaire',
+          'Expérience dans des associations ou ordres professionnels',
+        ]
+      },
+      {
+        type: 'checkboxes',
+        question: 'Dans quel domaine pensez-vous être le plus utile à la commission ?',
+        options: [
+          'Suivi du recouvrement des cotisations',
+          'Négociation de partenariats avec des entreprises',
+          'Gestion du compte bancaire dédié et des mouvements financiers',
+          'Préparation des rapports financiers trimestriels',
+          'Recherche de sponsors pour les TEM-Littoral',
+          'Suivi des conventions et contrats',
+        ]
+      }
+    ]
+  },
+  jeunes: {
+    label: 'Jeunes Médecins',
+    questions: [
+      {
+        type: 'radio',
+        question: 'Quel est votre profil d\'exercice actuel ?',
+        id: 'profilJeune',
+        options: [
+          'Interne ou résident en formation à la FSS',
+          'Médecin libéral installé depuis moins de 3 ans',
+          'Médecin hospitalier (secteur public)',
+          'Médecin en médecine d\'entreprise',
+          'Autre profil',
+        ]
+      },
+      {
+        type: 'checkboxes',
+        question: 'Quelles sont les problématiques des jeunes médecins qui vous semblent prioritaires ?',
+        options: [
+          'Accès au premier emploi ou à la première installation',
+          'Accompagnement dans les démarches administratives (FSP, certifications)',
+          'Charge de travail et équilibre vie pro/perso',
+          'Méconnaissance du rôle et des services de l\'Ordre',
+          'Difficultés financières en début de carrière',
+          'Isolement et manque de réseau professionnel',
+        ]
+      }
+    ]
+  },
+  juridique: {
+    label: 'Juridique et Déontologie',
+    questions: [
+      {
+        type: 'checkboxes',
+        question: 'Quelles compétences ou expériences apportez-vous ?',
+        options: [
+          'Formation complémentaire en droit médical ou droit de la santé',
+          'Expérience dans la gestion de conflits médecin–patient',
+          'Participation à des commissions médicales hospitalières',
+          'Connaissance du code de déontologie médicale',
+          'Expérience dans des instances disciplinaires ordinales',
+          'Intérêt marqué pour l\'éthique et les questions déontologiques',
+        ]
+      },
+      {
+        type: 'checkboxes',
+        question: 'Dans quel domaine pensez-vous être le plus utile ?',
+        options: [
+          'Réception et premier traitement des plaintes',
+          'Médiation entre médecins et patients',
+          'Veille sur l\'exercice illégal de la médecine',
+          'Suivi de la convention avec le cabinet d\'avocats partenaire',
+          'Information des médecins sur leurs droits et devoirs',
+          'Rédaction de procédures et protocoles déontologiques',
+        ]
+      }
+    ]
+  },
+  formation: {
+    label: 'Formation et DPC',
+    questions: [
+      {
+        type: 'checkboxes',
+        question: 'Quelles compétences ou expériences apportez-vous ?',
+        options: [
+          'Enseignement ou encadrement à la FSS ou en milieu hospitalier',
+          'Organisation de formations médicales continues',
+          'Connexions avec des institutions académiques (FSS, CNHU-HKM, INMeS)',
+          'Spécialité médicale permettant d\'animer des formations',
+          'Expérience en recherche médicale',
+          'Connaissance des plateformes de formation en ligne',
+        ]
+      },
+      {
+        type: 'checkboxes',
+        question: 'Quels types de formations vous semblent prioritaires pour les médecins du Littoral ?',
+        options: [
+          'Urgences médicales et réanimation',
+          'Déontologie et droit médical',
+          'Gestion de cabinet et administration médicale',
+          'Formation sur les nouvelles technologies médicales',
+          'Santé mentale et bien-être des soignants',
+          'Pathologies tropicales et maladies endémiques au Bénin',
+        ]
+      }
+    ]
+  }
+};
+
+function selectCommission(id, el) {
+  document.querySelectorAll('.commission-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  currentCommission = id;
+  document.getElementById('btn1').disabled = false;
+}
+
+function buildCommissionQuestions() {
+  if (!currentCommission) return;
+  const comm = commissions[currentCommission];
+  document.getElementById('commissionBadge').textContent = comm.label;
+
+  let html = '';
+  comm.questions.forEach((q, qi) => {
+    html += `<div style="margin-bottom:22px;">`;
+    html += `<div style="font-size:14px;font-weight:bold;color:#1B3A6B;margin-bottom:12px;line-height:1.4;">${q.question}</div>`;
+
+    if (q.type === 'checkboxes') {
+      html += `<div class="check-list" id="checks_${qi}">`;
+      q.options.forEach((opt, oi) => {
+        html += `
+          <div class="check-item" onclick="toggleCheck(this)" data-group="${qi}" data-val="${oi}">
+            <div class="check-box">✓</div>
+            <div class="label">${opt}</div>
+          </div>`;
+      });
+      html += `</div>`;
+    } else if (q.type === 'radio') {
+      html += `<div class="radio-list">`;
+      q.options.forEach((opt, oi) => {
+        html += `
+          <div class="radio-item" onclick="selectRadio(this, '${q.id}', '${oi}')">
+            <div class="radio-dot"></div>
+            <div class="label">${opt}</div>
+          </div>`;
+      });
+      html += `</div>`;
+    }
+    html += `</div>`;
+  });
+
+  document.getElementById('commissionSpecific').innerHTML = html;
+}
+
+function toggleCheck(el) {
+  el.classList.toggle('checked');
+}
+
+function selectRadio(el, group, val) {
+  el.closest('.radio-list').querySelectorAll('.radio-item').forEach(r => r.classList.remove('selected'));
+  el.classList.add('selected');
+  radioValues[group] = val;
+}
+
+function goPage(n) {
+  // Validation basique page 2
+  if (n === 3) {
+    const nom = document.getElementById('nom').value.trim();
+    const num = document.getElementById('numOrdre').value.trim();
+    const tel = document.getElementById('telephone').value.trim();
+    if (!nom || !num || !tel) {
+      alert('Veuillez remplir les champs obligatoires (Nom, Numéro d\'Ordre et Téléphone).');
+      return;
+    }
+    buildCommissionQuestions();
+  }
+
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page' + n).classList.add('active');
+  window.scrollTo(0, 0);
+
+  const pct = ((n - 1) / 4) * 100;
+  document.getElementById('progress').style.width = pct + '%';
+}
+
+function submitForm() {
+  const motivation = document.getElementById('motivation').value.trim();
+  if (!motivation || motivation.length < 20) {
+    alert('Veuillez saisir un message de motivation (minimum 10 lignes).');
+    return;
+  }
+
+  const commLabel = commissions[currentCommission].label;
+  const nom = document.getElementById('nom').value;
+  const num = document.getElementById('numOrdre').value;
+  const tel = document.getElementById('telephone').value;
+  const email = document.getElementById('email').value;
+
+  // Collecter les cases cochées
+  let selections = [];
+  document.querySelectorAll('.check-item.checked .label').forEach(el => {
+    selections.push(el.textContent);
+  });
+  document.querySelectorAll('#page3 .radio-item.selected .label').forEach(el => {
+    selections.push(el.textContent);
+  });
+
+  const dispo = document.querySelector('#dispoList .radio-item.selected .label');
+
+  let summary = `
+    <div class="summary-row"><div class="key">Commission</div><div class="val">${commLabel}</div></div>
+    <div class="summary-row"><div class="key">Nom</div><div class="val">${nom}</div></div>
+    <div class="summary-row"><div class="key">N° d'Ordre</div><div class="val">${num}</div></div>
+    <div class="summary-row"><div class="key">Téléphone</div><div class="val">${tel}</div></div>
+    ${email ? `<div class="summary-row"><div class="key">Email</div><div class="val">${email}</div></div>` : ''}
+    ${selections.length ? `<div class="summary-row"><div class="key">Profil / Compétences</div><div class="val">${selections.slice(0,3).join(' · ')}${selections.length > 3 ? ' · ...' : ''}</div></div>` : ''}
+    ${dispo ? `<div class="summary-row"><div class="key">Disponibilité</div><div class="val">${dispo.textContent}</div></div>` : ''}
+    <div class="summary-row"><div class="key">Motivation</div><div class="val" style="font-style:italic;">${motivation.substring(0, 120)}${motivation.length > 120 ? '...' : ''}</div></div>
+  `;
+
+  document.getElementById('summaryContent').innerHTML = `<div class="summary">${summary}</div>`;
+
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page5').classList.add('active');
+  document.getElementById('progress').style.width = '100%';
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
